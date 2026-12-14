@@ -5,37 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>クララ</title>
 <style>
-/* 桜色のテーマ */
-:root{--bg:#fff1f5;--panel:#fff;--panel2:#fff0f5;--line:#eed0dc;--text:#573b49;--muted:#95677d;--accent:#bd4e7a}
+/* クリスマスのテーマ */
+:root{--bg:#f4faf5;--panel:#fff;--panel2:#f1f8f2;--line:#cfe0d3;--text:#35433a;--muted:#5f7a68;--accent:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:linear-gradient(145deg,#fff8fa,#fbe5ee);color:var(--text);line-height:1.7;min-height:100vh}
+body{font-family:-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:linear-gradient(145deg,#f7fcf8,#dcefe1);color:var(--text);line-height:1.7;min-height:100vh}
 header{padding:24px 20px 12px;text-align:center}
-.brand{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #d78caa30;font-size:36px}
-h1{font-size:30px;letter-spacing:.12em;color:#a83f6b;margin-top:6px}
+.brand{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 18px #2e7d4f30;font-size:36px}
+h1{font-size:30px;letter-spacing:.12em;color:#b8322a;margin-top:6px}
 .subtitle{font-size:13px;color:var(--muted)}
 button{font:inherit;font-size:13px;padding:9px 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;white-space:nowrap}
 button:hover{filter:brightness(.96)}
 button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
 .layout{padding:10px 18px 24px;max-width:720px;margin:0 auto}
-.chat{display:flex;flex-direction:column;height:560px;height:clamp(300px,65dvh,560px);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 12px 36px #b7658820}
+.chat{display:flex;flex-direction:column;height:560px;height:clamp(300px,65dvh,560px);background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 12px 36px #1f5e3a20}
 .chat-heading{padding:12px 18px;background:#fff;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
-.log{flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#fff8fa}
+.log{flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;background:#fbfdf9}
 .msg{max-width:84%;padding:11px 16px;border-radius:19px;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
-.msg.me{align-self:flex-end;background:#f8d9e6;border:1px solid #efc0d3;border-bottom-right-radius:5px}
+.msg.me{align-self:flex-end;background:#d9eedd;border:1px solid #b5d9bd;border-bottom-right-radius:5px}
 .msg .who{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
 .form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
-.form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:24px;background:#fffafd;color:var(--text)}
-.form input:focus{outline:2px solid #e4a2bc;outline-offset:1px}
+.form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:24px;background:#fbfffc;color:var(--text)}
+.form input:focus{outline:2px solid #5fa777;outline-offset:1px}
 .note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
 @media(max-width:480px){header{padding-top:14px}.brand{width:48px;height:48px;font-size:28px}h1{font-size:24px}.layout{padding:8px 10px}.form{flex-wrap:wrap}.form input{flex-basis:65%}.log{padding:12px}.msg{max-width:94%}button{padding:7px 12px}}
 </style>
 </head>
 <body>
-<header><div class="brand" aria-hidden="true">🌸</div><h1 id="title">クララ</h1><p class="subtitle">Clara — 大学生活についてお話ししましょう</p></header>
+<header><div class="brand" aria-hidden="true">🎄</div><h1 id="title">クララ</h1><p class="subtitle">Clara — 大学生活についてお話ししましょう</p></header>
 <div class="layout">
   <div class="chat">
-    <div class="chat-heading">🌸 クララとのおしゃべり</div>
+    <div class="chat-heading">🎄 クララとのおしゃべり</div>
     <div class="log" id="log" role="log" aria-live="polite"></div>
     <form class="form" id="form">
       <input id="inp" autocomplete="off" aria-label="メッセージ">
@@ -62,7 +62,7 @@ button.pri{background:var(--accent);color:#fff;border-color:var(--accent);font-w
 
 const SCRIPT = {
   title: 'クララ',
-  greeting: 'こんにちは！在校生役のクララです🌸気になることがあれば、何でも話しかけてください。',
+  greeting: 'こんにちは！在校生役のクララです🎄気になることがあれば、何でも話しかけてください。',
   placeholder: '話しかけてみましょう（例：数学が苦手です）',
 
   rules: [
@@ -283,7 +283,7 @@ function addMessage(who, text) {
   div.className = 'msg ' + who;
   const name = document.createElement('span');
   name.className = 'who';
-  name.textContent = who === 'me' ? 'あなた' : '🌸 クララ';
+  name.textContent = who === 'me' ? 'あなた' : '🎄 クララ';
   div.append(name, text);            // textContent 相当なので HTML は解釈されない
   $log.appendChild(div);
   $log.scrollTop = $log.scrollHeight;
